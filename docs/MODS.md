@@ -7,10 +7,13 @@ Status key:
 - ✅ **Works:** CurseForge has a 1.21.1 NeoForge file, and packwiz can add it
 - ⚠️ **Works, with a catch:** available, but read the note
 - ❌ **Not available:** no 1.21.1 NeoForge file on CurseForge, so we need a replacement
+- ⛔ **Blocks automatic downloads:** the author turned off third-party downloads. The CurseForge app can install it, but server packs and our test server can't fetch it. **We don't use these.**
+
+*(Every ✅ mod below was also confirmed to allow automatic downloads.)*
 
 ---
 
-## In the pack now (Phase 1 — skeleton)
+## In the pack now (Phases 1–2)
 
 | Mod | Why it's here | Runs on | Version |
 |-----|---------------|---------|---------|
@@ -27,7 +30,33 @@ Status key:
 
 "Runs on: client only" means the mod is skipped when building a server, which is correct for graphics mods.
 
-**Tested:** a NeoForge 21.1.268 dedicated server with these mods starts in about 5 seconds with no mod errors.
+| Tough As Nails (+ GlitchCore) | Thirst and body temperature | both | 10.1.0.13 |
+| Serene Seasons | Seasons (shares GlitchCore with Tough As Nails) | both | 10.1.0.3 |
+| First Aid New | Limb damage; no natural healing | both | 1.3.7 |
+| Reskillable Reimagined | Skill levels lock gear; extra hearts from levels | both | 4.1.7 |
+
+Plus our own KubeJS scripts in `pack/kubejs/`: the **Primitive Age** ([design](design/primitive-age.md)) and world rules.
+
+**Tested:** a NeoForge 21.1.268 dedicated server boots in about 5 seconds with no errors, and every smoke test in `tools/smoke-tests.txt` passes.
+**Performance baseline:** about 110 FPS on your PC with the 16 Phase 1 mods.
+
+## Our settings changes
+
+Only files we change are stored in `pack/config/`; everything else uses each mod's defaults.
+
+| Setting | Default | Ours | Why |
+|---------|---------|------|-----|
+| Tough As Nails `exhaustion_threshold` | 8.0 | **6.0** | You get thirsty about 25% faster |
+| Tough As Nails `enable_hand_drinking` | false | **true** | You can sip from water by hand (very little thirst restored), so there's no dead end before you can make bottles |
+| Tough As Nails `extremity_damage_delay` | 500 ticks | **300** | Extreme heat or cold hurts more often |
+| Serene Seasons `sub_season_duration` | 8 days | **6** | 18-day seasons, a 72-day year. The first winter arrives around day 54 |
+| World difficulty | (player's choice) | **always Hard** | Set by `kubejs/server_scripts/world_rules.js` every time the world loads |
+
+Defaults we kept on purpose (they're already brutal):
+- **First Aid:** natural health regeneration is **off**. You heal with bandages and plasters, plus a little from sleeping.
+- **Reskillable:** iron gear needs skill level 5, diamond 15, netherite 30. You also gain extra hearts as you level up.
+
+More tuning happens in the Phase 5 balance pass.
 
 ---
 
@@ -39,7 +68,7 @@ Status key:
 | Tough As Nails | ✅ 10.1.0.13 | Thirst + temperature. Needs GlitchCore |
 | Serene Seasons | ✅ 10.1.0.3 | Same developers and library (GlitchCore) as Tough As Nails |
 | First Aid New | ✅ 1.3.7 | Limb damage |
-| No Tree Punching Remastered | ✅ 1.1 | Primitive early game |
+| No Tree Punching Remastered | ⛔ | Blocks automatic downloads. **Replaced by our own Primitive Age** |
 | Reskillable Reimagined | ✅ 4.1.7 | Skill levels lock items |
 
 ### Combat (Phase 3)
@@ -62,7 +91,7 @@ Status key:
 | Mowzie's Cataclysm | ✅ 1.2.2 | Bridge between the two mods above |
 | Alex's Mobs (Unofficial Port) | ⚠️ 1.22.17 | Community port; needs Citadel (Unofficial Port). **Never also install "Alex's Mobs Neo"** |
 | Undead Unleashed – Continued | ✅ 2.0.6 | Dark-fantasy undead, a great fit for the theme |
-| Threateningly Mobs | ✅ 1.1.2 | |
+| Threateningly Mobs | ⛔ | Blocks automatic downloads. Dropped |
 | Mobs of Mythology | ✅ 3.1.0 | Needs AzureLib, SmartBrainLib |
 | Fungal Infection: Spore | ⚠️ 2.2.0j | Adding it by name fails (CurseForge file labels seem off), but it adds fine as a dependency of **Spore Suite**. We'll pin the exact file |
 | Spore Suite | ✅ 2.0.0 | Six Spore add-ons in one |

@@ -1,12 +1,12 @@
 name = "Ashen Wilds"
 author = "MrNinjaWolf"
-version = "0.0.1"
+version = "0.0.2"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "b38d7dd179f1071eb6ae73c01ee4a724bd6a8dab70bb3c7315b9d32850768ccd"
+hash = "dacca2da1c3f396665ce24de697e18b7c2906b04fdf8dcbde7cb114d073aedeb"
 
 [versions]
 minecraft = "1.21.1"

@@ -1,0 +1,13 @@
+name = "Reskillable Reimagined"
+filename = "reskillable-4.1.7-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "451045a1d170717572ade18d6649aca9173f64f1"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10179751
+project-id = 1170464

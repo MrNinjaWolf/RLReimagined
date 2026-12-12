@@ -1,7 +1,7 @@
 # Ashen Wilds — Project Plan
 
 > **Pack name:** **Ashen Wilds** (the repo is still called `RLReimagined`; that's only the folder name).
-> **Status:** Phase 1 — skeleton pack.
+> **Status:** Phase 2 — survival core.
 > **Last updated:** 2026-12-12
 
 This document is the master plan. It is written for someone who has never made a modpack, so every technical word is explained the first time it shows up, and there is a glossary at the end ([Appendix A](#appendix-a--glossary)).
@@ -84,13 +84,13 @@ Status key: ✅ = confirmed to have a NeoForge 1.21.1 version · 🟡 = exists b
 | RLCraft pillar | RLCraft used (1.12.2) | Our replacement (1.21.1 NeoForge) | Status |
 |----------------|-----------------------|-----------------------------------|--------|
 | Dragons and mythical beasts | Ice and Fire | **Ice and Fire: Community Edition** | ✅ |
-| Huge hostile mob variety | Lycanites Mobs | Mix: **Alex's Mobs (Unofficial Port)**, **Mowzie's Mobs**, **Undead Unleashed – Continued**, **Threateningly Mobs Continued**, **Mobs of Mythology** | ✅/🟡 |
+| Huge hostile mob variety | Lycanites Mobs | Mix: **Alex's Mobs (Unofficial Port)**, **Mowzie's Mobs**, **Undead Unleashed – Continued**, **Mobs of Mythology** | ✅/🟡 |
 | Parasites | Scape and Run: Parasites | **Fungal Infection: Spore** (plus the Spore Suite add-ons). It's a fungal infection rather than a parasite, which suits the dark-fantasy theme better | ✅ |
 | Elite mobs with special powers | Infernal Mobs | **Champions Unofficial** (champion mobs with special abilities called "affixes") | 🟡 |
 | Bosses | Various | **L_Ender's Cataclysm**, Mowzie's Mobs, Ice and Fire dragons | ✅ |
 | Limb damage | First Aid | **First Aid New** | ✅ |
 | Thirst and temperature | Simple Difficulty | **Tough As Nails** (from the same developers as Serene Seasons, so they're designed to work together) | ✅ |
-| Slow, primitive early game | No Tree Punching | **No Tree Punching Remastered** | 🟡 |
+| Slow, primitive early game | No Tree Punching | **Our own "Primitive Age" (KubeJS)**: see [design/primitive-age.md](design/primitive-age.md). No Tree Punching Remastered blocks automatic downloads, so we wrote our own | ✅ |
 | Skill levels locking gear | Reskillable / Level Up | **Reskillable Reimagined** (direct successor) | ✅ |
 | Lots of weapon types | Spartan Weaponry | **Spartan Weaponry Unofficial** + **Epic Fight Weapons Compat** (needs a moveset check) | 🟡 |
 | Combat feel | Vanilla + Better Survival | **Epic Fight** (new for us) | ✅ |
@@ -119,7 +119,7 @@ This is the **starting** list, not the final one. Phase 1 checks every entry, an
 - Optional: Distant Horizons (very far view distance; heavy, so off by default)
 
 **Survival core**
-- Tough As Nails ✅, Serene Seasons ❓, First Aid New ✅, No Tree Punching Remastered 🟡, Reskillable Reimagined ✅
+- Tough As Nails ✅, Serene Seasons ✅, First Aid New ✅, Reskillable Reimagined ✅, plus our own Primitive Age scripts
 
 **Combat**
 - Epic Fight ✅, Epic Fight – Mod Compat, Epic Fight Weapons Compat, Epic Fight: Skill Tree (official add-on; *decision to make later:* it may overlap with Reskillable)
@@ -128,7 +128,7 @@ This is the **starting** list, not the final one. Phase 1 checks every entry, an
 **Threats**
 - Ice and Fire CE ✅, L_Ender's Cataclysm ✅, Mowzie's Mobs ✅ (+ the *Mowzie's Cataclysm* bridge mod)
 - Alex's Mobs (Unofficial Port) 🟡 *(only one of the two ports: never install both)*
-- Undead Unleashed – Continued 🟡, Threateningly Mobs Continued 🟡, Mobs of Mythology 🟡
+- Undead Unleashed – Continued ✅, Mobs of Mythology ✅
 - Fungal Infection: Spore ✅ + SporeWithin / Spore Suite add-ons 🟡
 - Champions Unofficial 🟡
 - Blood-moon style events: to be chosen ❓
@@ -237,16 +237,21 @@ Each phase ends with something you can actually play or look at. There's no dead
 - [x] Get network access for this project (a separate cloud environment called "RLReimagined")
 - [x] Set up packwiz in `pack/` (Minecraft 1.21.1, NeoForge 21.1.268)
 
-### Phase 1 — Skeleton pack *(in progress)*
+### Phase 1 — Skeleton pack ✅ *(done 2026-12-12)*
 Minecraft + NeoForge + libraries + performance mods. Check every ❓ and 🟡 in [§4](#4-rlcraft-system-map--what-replaces-what) and [§5](#5-mod-list-first-draft).
 **Done when:** the pack launches to the main menu, and you can create a world and a server with it.
 - [x] Check every planned mod on CurseForge (results in [MODS.md](MODS.md))
 - [x] Add performance + library mods (16 mods)
 - [x] Dedicated server boots with the pack
-- [ ] **You:** import the pack into the CurseForge app, reach the main menu, create a world, and report back
+- [x] **You:** import the pack into the CurseForge app, reach the main menu, create a world → works, **~110 FPS** (baseline with 16 mods)
 
-### Phase 2 — Survival core
-Tough As Nails, Serene Seasons, First Aid New, No Tree Punching Remastered, Reskillable Reimagined.
+### Phase 2 — Survival core *(in progress)*
+Tough As Nails, Serene Seasons, First Aid New, Reskillable Reimagined, and our own Primitive Age (replacing No Tree Punching Remastered).
+- [x] Add the mods
+- [x] Write the Primitive Age in KubeJS (flint knapping, plant fiber, flint tools, no log drops by hand)
+- [x] First "brutal" settings pass (see [MODS.md](MODS.md#our-settings-changes))
+- [x] Server smoke tests pass (`tools/smoke-tests.txt`)
+- [ ] **You:** play the first few in-game days and report what felt too easy, too hard, or confusing
 **Done when:** surviving the first in-game week is hard but understandable.
 
 ### Phase 3 — Combat
@@ -290,6 +295,7 @@ Menu and loading screen, a dark-fantasy look, a server pack, a CurseForge projec
 | **Performance with 200+ mods** | RLCraft's biggest complaint | Performance mods from day one; measure FPS and memory each phase |
 | **Network access in this cloud environment** | Building needs the CurseForge API, NeoForge's Maven server and Mojang's download servers | **Solved:** the "RLReimagined" cloud environment allows exactly those sites. Other mod sites (for example for custom mod dependencies) may need adding later |
 | **CurseForge rules** | CurseForge modpacks may only include mods hosted on CurseForge | We only pick mods that are on CurseForge |
+| **Mods that block automatic downloads** | Some authors turn off third-party downloads. The CurseForge app still installs them, but server packs and our test server can't fetch them | **Rule:** we only use mods that allow automatic downloads. Found so far: No Tree Punching Remastered, Threateningly Mobs, Never Punching Trees |
 | **Scope creep** | A kitchen-sink pack can grow forever | Each phase has a "done when" goal; new ideas go into a backlog |
 
 ---

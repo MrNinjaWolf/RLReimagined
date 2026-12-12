@@ -1,6 +1,70 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/sereneseasons/seasons.toml"
+hash = "eb2fe9b69bbdf301b0d83f72bb1474b2e5f8e85acb944e0231f572911ac57646"
+
+[[files]]
+file = "config/toughasnails/temperature.toml"
+hash = "1dc7e3065e4431dbfb9ad24ebc00652988e48ccfc97f6948fb118badd9d08573"
+
+[[files]]
+file = "config/toughasnails/thirst.toml"
+hash = "b508ccb9d200b7e0cf7e0519fc7066885de57826894aea7f60322d0879061dcf"
+
+[[files]]
+file = "kubejs/assets/ashenwilds/lang/en_us.json"
+hash = "a04c52fe5b5756281883141e96b674a80ac3e97d8d747311708be2ce38668881"
+
+[[files]]
+file = "kubejs/assets/ashenwilds/textures/item/flint_hatchet.png"
+hash = "84c2c8a31cfe090d2fb504bec7562d3d5f1dfd108215824034a657eb5cb9ad35"
+
+[[files]]
+file = "kubejs/assets/ashenwilds/textures/item/flint_hoe.png"
+hash = "6bd492d629d3ad3a90fe2d537c2513975830663ab0c93d71d8fa86e079314cb5"
+
+[[files]]
+file = "kubejs/assets/ashenwilds/textures/item/flint_knife.png"
+hash = "7116b3abb1413aebe8778e05cf0aca53a98d0ac29bfb40d23e1ec4a3921fa8bf"
+
+[[files]]
+file = "kubejs/assets/ashenwilds/textures/item/flint_pickaxe.png"
+hash = "06e2b9f3de3d8c68b4817fb0567afd4912926c351029e545492631de73f89ff0"
+
+[[files]]
+file = "kubejs/assets/ashenwilds/textures/item/flint_shard.png"
+hash = "57fd5dfa339223477c2f13a7bf70a65ce719c0009b79e2d5856b0b0e61a867ed"
+
+[[files]]
+file = "kubejs/assets/ashenwilds/textures/item/flint_shovel.png"
+hash = "a6cd13955b72639c6b9d2f281f53d29ed5024f5f41f1453f3b1aa00118ec061e"
+
+[[files]]
+file = "kubejs/assets/ashenwilds/textures/item/plant_fiber.png"
+hash = "ed1ea2911d082b0317396069dbcafb9b8089db2a6229aafe26f60f64e9f10a61"
+
+[[files]]
+file = "kubejs/assets/ashenwilds/textures/item/twine.png"
+hash = "aad741559bad99bd455b35be17d18c78cf5957bed2700f2acb58945745018abd"
+
+[[files]]
+file = "kubejs/client_scripts/tooltips.js"
+hash = "b63db6da0d249adfa6e984635d0af24aebd74b815af19229123c59d6e16e10f7"
+
+[[files]]
+file = "kubejs/server_scripts/primitive_age.js"
+hash = "cb78990405dd1b3f29d2fc28cf4a1fdecabfce6983fb52d36dbd6c7ed0c974df"
+
+[[files]]
+file = "kubejs/server_scripts/world_rules.js"
+hash = "c586634153fae8894a26902f93b6b244c5ac427573be3035603a61e0981db2f2"
+
+[[files]]
+file = "kubejs/startup_scripts/primitive_items.js"
+hash = "f134c9a7ebc15a8273193916c58b1ef5f75b6fa4609fe4c18e579266d5546a26"
+
+[[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "9412ae80a3b8633c4b8507402610c4d8ad3e27809a27a9a76263d16fa7347b2e"
 metafile = true
@@ -18,6 +82,11 @@ metafile = true
 [[files]]
 file = "mods/ferritecore.pw.toml"
 hash = "dff824171060c79b327a4880c2f0546c727a041a489ef3af643ec2dcd9cd0c48"
+metafile = true
+
+[[files]]
+file = "mods/first-aid-new.pw.toml"
+hash = "129583e4ba83a3ee00c8ac7b36edb799fd7523ec043226348d46e2fd4755f183"
 metafile = true
 
 [[files]]
@@ -46,6 +115,11 @@ hash = "196cf656ac9680b747d4059ac3d5124800088a6e2bcbc2c5118b22d41e7d21fd"
 metafile = true
 
 [[files]]
+file = "mods/glitchcore.pw.toml"
+hash = "fa2d61b9c6b4446bbad9767e20bbd43c8c1e25bf0f7ecc9a237bf995456d02f5"
+metafile = true
+
+[[files]]
 file = "mods/immediatelyfast.pw.toml"
 hash = "87d5822fd5757378e66eb480206d9a5b20d6b26be6700afa8c2b08c5898ab80b"
 metafile = true
@@ -71,11 +145,26 @@ hash = "fa50fe257fcd338c12dcfbc5bb145922dbad83b33677c4bb2cda9e4678f55008"
 metafile = true
 
 [[files]]
+file = "mods/reskillable-reimagined.pw.toml"
+hash = "6a29d4539e79f294bf64e065d44bac1fca224c13680a65caab32944e4b0dcfc6"
+metafile = true
+
+[[files]]
 file = "mods/rhino.pw.toml"
 hash = "985a99f7465b68e43b98f3dbe1081b7113d957c7926a8caab163503528910f42"
 metafile = true
 
 [[files]]
+file = "mods/serene-seasons.pw.toml"
+hash = "eb438b9d4a49c0cc65560cdc295bf927cabc6f34319375a0cfbf3aece662add8"
+metafile = true
+
+[[files]]
 file = "mods/sodium.pw.toml"
 hash = "b78cef9ff647d522afd2ded8a0fd0f5538a93c7b7f9ac3c6f2fea0c2380f219d"
+metafile = true
+
+[[files]]
+file = "mods/tough-as-nails.pw.toml"
+hash = "1c25d7a25fc3e95236a557b8411089695e9f0a728c4a7386db911057eebfa3b6"
 metafile = true

@@ -1,0 +1,29 @@
+# Server console commands run after boot by: TEST_CMDS=tools/smoke-tests.txt tools/test-server.sh
+# '@wait N' pauses N seconds (lets the server catch up before checking results).
+# Each "kill" line reports how many dropped items it found.
+forceload add 0 0
+@wait 5
+# Control: dirt broken with no tool should drop 1 item ("Killed Dirt" / "Killed 1 entities")
+setblock 0 200 0 minecraft:dirt
+setblock 0 200 0 minecraft:air destroy
+@wait 1
+kill @e[type=item,x=0,y=200,z=0,distance=..10]
+# Logs broken with no tool should drop NOTHING ("No entity was found")
+setblock 0 200 0 minecraft:oak_log
+setblock 0 200 0 minecraft:air destroy
+@wait 1
+kill @e[type=item,x=0,y=200,z=0,distance=..10]
+# Custom items exist (each should say it replaced a slot)
+setblock 0 205 0 minecraft:chest
+item replace block 0 205 0 container.0 with ashenwilds:flint_knife
+item replace block 0 205 0 container.1 with ashenwilds:flint_hatchet
+item replace block 0 205 0 container.2 with ashenwilds:flint_pickaxe
+item replace block 0 205 0 container.3 with ashenwilds:flint_shard
+item replace block 0 205 0 container.4 with ashenwilds:plant_fiber
+item replace block 0 205 0 container.5 with ashenwilds:twine
+# Hatchet must count as an axe for the log rule
+execute if items block 0 205 0 container.1 #minecraft:axes run say OK: flint hatchet is in #minecraft:axes
+setblock 0 205 0 minecraft:air
+forceload remove 0 0
+# World difficulty should be forced to Hard
+difficulty

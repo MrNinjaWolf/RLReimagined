@@ -1,0 +1,13 @@
+name = "First Aid New"
+filename = "firstaid-1.3.7-neoforge1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "b4df61d28eb2fd878813e33df21b6d0cd570467e"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10189560
+project-id = 1485848
