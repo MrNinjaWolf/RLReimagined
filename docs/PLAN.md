@@ -1,7 +1,7 @@
-# Project Plan — a dark-fantasy successor to the RLCraft formula
+# Ashen Wilds — Project Plan
 
-> **Working title:** `RLReimagined` (this is only the repo name; the pack itself gets its own name, see [§9](#9-naming)).
-> **Status:** Planning. Nothing is built yet.
+> **Pack name:** **Ashen Wilds** (the repo is still called `RLReimagined`; that's only the folder name).
+> **Status:** Phase 1 — skeleton pack.
 > **Last updated:** 2026-12-12
 
 This document is the master plan. It is written for someone who has never made a modpack, so every technical word is explained the first time it shows up, and there is a glossary at the end ([Appendix A](#appendix-a--glossary)).
@@ -77,13 +77,15 @@ This document is the master plan. It is written for someone who has never made a
 
 ## 4. RLCraft system map — what replaces what
 
-Status key: ✅ = confirmed to have a NeoForge 1.21.1 version during research · 🟡 = exists but is a community port, or needs a compatibility check · ❓ = not checked yet (checking it is part of Phase 1)
+Status key: ✅ = confirmed to have a NeoForge 1.21.1 version · 🟡 = exists but is a community port, or needs a compatibility check · ❌ = not available
+
+> **Updated 2026-12-12:** every mod here was checked on CurseForge. Full results are in **[MODS.md](MODS.md)**.
 
 | RLCraft pillar | RLCraft used (1.12.2) | Our replacement (1.21.1 NeoForge) | Status |
 |----------------|-----------------------|-----------------------------------|--------|
 | Dragons and mythical beasts | Ice and Fire | **Ice and Fire: Community Edition** | ✅ |
 | Huge hostile mob variety | Lycanites Mobs | Mix: **Alex's Mobs (Unofficial Port)**, **Mowzie's Mobs**, **Undead Unleashed – Continued**, **Threateningly Mobs Continued**, **Mobs of Mythology** | ✅/🟡 |
-| Parasites | Scape and Run: Parasites | **Fungal Infection: Spore** (plus add-ons such as SporeWithin). It's a fungal infection rather than a parasite, which suits the dark-fantasy theme better | ✅ |
+| Parasites | Scape and Run: Parasites | **Fungal Infection: Spore** (plus the Spore Suite add-ons). It's a fungal infection rather than a parasite, which suits the dark-fantasy theme better | ✅ |
 | Elite mobs with special powers | Infernal Mobs | **Champions Unofficial** (champion mobs with special abilities called "affixes") | 🟡 |
 | Bosses | Various | **L_Ender's Cataclysm**, Mowzie's Mobs, Ice and Fire dragons | ✅ |
 | Limb damage | First Aid | **First Aid New** | ✅ |
@@ -92,13 +94,13 @@ Status key: ✅ = confirmed to have a NeoForge 1.21.1 version during research ·
 | Skill levels locking gear | Reskillable / Level Up | **Reskillable Reimagined** (direct successor) | ✅ |
 | Lots of weapon types | Spartan Weaponry | **Spartan Weaponry Unofficial** + **Epic Fight Weapons Compat** (needs a moveset check) | 🟡 |
 | Combat feel | Vanilla + Better Survival | **Epic Fight** (new for us) | ✅ |
-| Big dungeons and towers | Battle Towers, Roguelike Dungeons, Recurrent Complex | **When Dungeons Arise**, YUNG's structure mods, plus more | ✅/❓ |
+| Big dungeons and towers | Battle Towers, Roguelike Dungeons, Recurrent Complex | **When Dungeons Arise**, YUNG's structure mods, Dungeon Now Loading | ✅ |
 | Realistic trees | Dynamic Trees | **Dynamic Trees** | ✅ |
-| Accessory slots (rings, amulets) | Baubles | **Curios API** | ❓ |
-| Difficulty rising over time and distance, heart pickups | Scaling Health | Check for a 1.21.1 port; **if none, the custom mod does this** ([§7](#7-the-custom-mod)) | ❓ |
-| Fast travel | Waystones | **Waystones** | ❓ |
-| Map | Antique Atlas | Something similar and limited (to be chosen) | ❓ |
-| Seasons | *(not in RLCraft)* | **Serene Seasons** | ❓ |
+| Accessory slots (rings, amulets) | Baubles | **Curios API** (already in the pack) | ✅ |
+| Difficulty rising over time and distance, heart pickups | Scaling Health | No 1.21.1 port exists, so **the custom mod does this** ([§7](#7-the-custom-mod)) | ❌ → custom |
+| Fast travel | Waystones | **Waystones** | ✅ |
+| Map | Antique Atlas | **Antique Atlas: Reborn** | ✅ |
+| Seasons | *(not in RLCraft)* | **Serene Seasons** | ✅ |
 | Quest book | *(not in RLCraft)* | **FTB Quests** | ✅ |
 
 ---
@@ -189,7 +191,7 @@ Exact numbers (skill levels, health amounts, spawn rates) are decided during the
 We use **packwiz**, a tool that stores a modpack as small text files instead of downloaded mod files.
 
 ```
-RLReimagined/
+RLReimagined/          ← the repo (the pack inside is "Ashen Wilds")
 ├── README.md          ← short intro
 ├── docs/              ← plans and design notes (this file)
 ├── pack/              ← the modpack itself (packwiz files)
@@ -215,18 +217,11 @@ RLReimagined/
 
 ## 9. Naming
 
-The pack needs a name that is clearly **not** RLCraft, so nobody thinks it's an official RLCraft sequel. A shortlist that fits the dark-fantasy and Rot theme:
+**Chosen name: Ashen Wilds** (picked 2026-12-12).
 
-| Name | Feel |
-|------|------|
-| **Rotbound** | Direct; ties to the Rot story |
-| **Ashen Wilds** | Bleak, open world |
-| **Grimward** | Fits the "Wardens" lore |
-| **Hollowreach** | Mysterious, exploration-focused |
-| **The Unremembered** | Story-focused, after the player's role |
-| **Duskborne** | Dark-fantasy RPG feel |
-
-Before we commit to a name, we'll search CurseForge to make sure no existing pack uses it.
+- No CurseForge or Modrinth pack used that exact name when we checked.
+- Several packs have *similar* names, though: "Ashen", "Ashen Realms" (also an Epic Fight pack), "Ashen Reclamation", "Ashen Path", "Ashen Deeps". The CurseForge page should make our own identity clear (dark fantasy, the Rot, RLCraft-style survival) so people don't confuse them.
+- Other names we considered: Rotbound, Grimward, Hollowreach, The Unremembered, Duskborne.
 
 ---
 
@@ -237,13 +232,18 @@ Each phase ends with something you can actually play or look at. There's no dead
 ### Phase 0 — Foundations *(this document)*
 - [x] Collect your answers
 - [x] Research what exists on 1.21.1 NeoForge
-- [ ] **You:** pick a name (or ask for more options)
-- [ ] **You:** install the CurseForge app on your PC
-- [ ] Set up packwiz in `pack/` and do a first empty export *(needs network access, see [§11](#11-risks-and-blockers))*
+- [x] **You:** pick a name → **Ashen Wilds**
+- [x] **You:** install the CurseForge app on your PC
+- [x] Get network access for this project (a separate cloud environment called "RLReimagined")
+- [x] Set up packwiz in `pack/` (Minecraft 1.21.1, NeoForge 21.1.268)
 
-### Phase 1 — Skeleton pack
+### Phase 1 — Skeleton pack *(in progress)*
 Minecraft + NeoForge + libraries + performance mods. Check every ❓ and 🟡 in [§4](#4-rlcraft-system-map--what-replaces-what) and [§5](#5-mod-list-first-draft).
 **Done when:** the pack launches to the main menu, and you can create a world and a server with it.
+- [x] Check every planned mod on CurseForge (results in [MODS.md](MODS.md))
+- [x] Add performance + library mods (16 mods)
+- [x] Dedicated server boots with the pack
+- [ ] **You:** import the pack into the CurseForge app, reach the main menu, create a world, and report back
 
 ### Phase 2 — Survival core
 Tough As Nails, Serene Seasons, First Aid New, No Tree Punching Remastered, Reskillable Reimagined.
@@ -288,7 +288,7 @@ Menu and loading screen, a dark-fantasy look, a server pack, a CurseForge projec
 | **Epic Fight vs. other mods** | Epic Fight changes combat deeply; mobs and weapons without support behave oddly | Use the compat add-ons; test every mob family and weapon type in Phase 3/4 |
 | **First Aid vs. Epic Fight damage** | Two mods changing how damage works can conflict | Test in Phase 3; fix with the custom mod if needed |
 | **Performance with 200+ mods** | RLCraft's biggest complaint | Performance mods from day one; measure FPS and memory each phase |
-| **Network access in this cloud environment** | Right now this environment can't reach the CurseForge API (needed to add mods with packwiz), NeoForge's Maven server (needed to build the custom mod), or Mojang's download servers (needed to test-boot a server) | When we start Phase 0's packwiz setup, I'll ask you to allow those specific sites |
+| **Network access in this cloud environment** | Building needs the CurseForge API, NeoForge's Maven server and Mojang's download servers | **Solved:** the "RLReimagined" cloud environment allows exactly those sites. Other mod sites (for example for custom mod dependencies) may need adding later |
 | **CurseForge rules** | CurseForge modpacks may only include mods hosted on CurseForge | We only pick mods that are on CurseForge |
 | **Scope creep** | A kitchen-sink pack can grow forever | Each phase has a "done when" goal; new ideas go into a backlog |
 

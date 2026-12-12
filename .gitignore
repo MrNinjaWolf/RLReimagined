@@ -1,0 +1,11 @@
+# Build outputs (exported modpack zips, test servers)
+/build/
+*.zip
+/run/
+/server-test/
+# Editor / OS clutter
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

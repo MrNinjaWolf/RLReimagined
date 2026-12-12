@@ -1,0 +1,13 @@
+name = "Ashen Wilds"
+author = "MrNinjaWolf"
+version = "0.0.1"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "b38d7dd179f1071eb6ae73c01ee4a724bd6a8dab70bb3c7315b9d32850768ccd"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"
